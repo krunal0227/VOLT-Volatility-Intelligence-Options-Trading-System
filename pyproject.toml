@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "volt-research"
+version = "0.2.0"
+description = "Reproducible options pricing and volatility research"
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.24", "pandas>=2.1", "scipy>=1.10", "pyarrow>=12"]
+license = {file = "LICENSE"}
+
+[project.optional-dependencies]
+dev = ["QuantLib>=1.34"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["volt*"]
+
+[tool.setuptools.package-data]
+volt = ["website/*.html", "website/*.js", "website/*.css"]

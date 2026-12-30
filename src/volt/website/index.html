@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VOLT — Volatility Intelligence &amp; Options Trading System</title>
+<meta name="description" content="Explore a historical options trading experiment, from volatility forecasts to the results of 60 SPX trades.">
+<style>/* STYLE */</style>
+</head>
+<body>
+<aside id="side">
+  <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>VOLT</div>
+  <nav aria-label="Research sections" id="nav"></nav>
+  <div class="sidefoot"><span class="lamp"></span>Historical research</div>
+</aside>
+<main>
+  <header>
+    <button id="menu" aria-label="Toggle navigation" aria-expanded="false"></button>
+    <div class="heading"><h1 id="title"></h1><div id="subtitle"></div></div>
+    <div class="tools"><label class="control" id="instrument"><span id="symbolIcon"></span><select aria-label="Instrument" id="symbol"><option>SPX</option><option>SPY</option><option>QQQ</option><option>IWM</option></select></label>
+      <button class="primary" id="export">Export CSV</button>
+    </div>
+  </header>
+  <div id="content"></div>
+</main>
+<dialog id="detail" aria-labelledby="detailTitle"><div id="detailBody"></div></dialog>
+<script id="dataset" type="application/json">/* DATA */</script>
+<script>/* SCRIPT */</script>
+</body>
+</html>
