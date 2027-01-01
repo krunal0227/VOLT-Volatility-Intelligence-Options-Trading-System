@@ -18,11 +18,12 @@ const csv=records=>{
   const row=values=>values.map(v=>'"'+String(v??"").replaceAll('"','""')+'"').join(",");
   return [row(keys),...records.map(record=>row(keys.map(k=>record[k])))].join("\r\n");
 };
+db.counts=Object.fromEntries(Object.entries(reports).map(([path,rows])=>[path,rows.length]));
 db.files=Object.entries(reports).filter(([,r])=>r.length).map(([path,r])=>{
   const columns=Object.keys(r[0]);
-  return [path,new Blob([csv(r)]).size,{columns,data:r.slice(0,5).map(v=>columns.map(k=>v[k]))}];
+  return [path,null,{columns,data:r.slice(0,5).map(v=>columns.map(k=>v[k]))}];
 });
-reports["inventory.csv"]=db.files.map(([file,bytes])=>({file,bytes}));
+reports["inventory.csv"]=db.files.map(([file])=>({file,rows:db.counts[file]}));
 window.downloadReport = function(path){
   const url=URL.createObjectURL(new Blob([csv(reports[path])],{type:"text/csv"}));
   const a=document.createElement("a");a.href=url;a.download=path.split("/").pop();a.click();

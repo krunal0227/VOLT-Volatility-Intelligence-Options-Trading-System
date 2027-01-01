@@ -9,11 +9,13 @@ from volt.execution.simulation import simulate, metrics
 
 def run():
     results = []
+    markets = {}
     for symbol in SYMBOLS:
         out = ETF/symbol.upper()
         out.mkdir(exist_ok=True)
         daily,hedged = market(symbol)
         chosen,quotes = contracts(symbol,daily)
+        markets[symbol.upper()] = (daily, hedged, chosen, quotes)
         realised = np.sqrt(daily.returns.pow(2).rolling(21,min_periods=18).mean()*252)
         gap = realised-chosen.vol
         signal = np.sign(gap).where(gap.abs()>.01,0)
@@ -36,3 +38,4 @@ def run():
     result = pd.DataFrame(results)
     result.to_csv(ETF/"comparison.csv",index=False)
     print(result[["symbol","variant","hedged","trades","annual_excess"]].to_string(index=False))
+    return markets

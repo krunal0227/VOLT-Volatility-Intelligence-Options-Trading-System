@@ -1,7 +1,5 @@
 # VOLT data preparation
 
-
-
 The pipeline reads locally supplied files. The GitHub repository contains the preparation code and a small set of aggregate results.
 
 ## Directory Layout
@@ -31,6 +29,7 @@ data/
     └── iwm/
 
 scripts/prepare/
+├── extract_optionsdx.py
 ├── prepare_data.py
 └── prepare_straddle_quotes.py
 ```
@@ -38,6 +37,16 @@ scripts/prepare/
 ## Inputs for the full study
 
 Use monthly OptionsDX SPX end-of-day option chains for January 2010 through December 2023. Supply daily FRED DGS1MO and SP500 series and Cboe VIX history for the same period. The original FRED SP500 file starts in late 2016. The ETF and public VIX studies use an extended Treasury history through 2025 and SP500 closes through January 2026. The Cboe files in cross_market follow the pattern `{symbol}_History.csv`. See [methodology](METHODOLOGY.md) for the ETF source and filtering details.
+
+### Extract the monthly files
+
+If the OptionsDX files are still in 7-Zip archives, install `7z` or `7zz` and run this from the project root. Replace the first path with the directory containing your archives.
+
+```bash
+python scripts/prepare/extract_optionsdx.py /path/to/archives data/optionsdx
+```
+
+The extractor skips existing files by default. Check that the 168 monthly text files span `spx_eod_201001.txt` through `spx_eod_202312.txt`. If the text files are already present, proceed to preparation.
 
 ## Raw Data Immutability
 

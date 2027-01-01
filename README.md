@@ -605,6 +605,19 @@ The pricing endpoint works without market files. The research endpoints use save
 
 To build the public website from a completed study, run `python -m scripts.publish.build`. The deployable files are in `scripts/publish/public/`. The public build omits the raw downloads, local file previews and private run history.
 
+### Check the dashboard in a browser
+
+After generating the results, use Playwright to check the walkthrough, the payoff calculator, chart interactions, trade details and downloads at three screen sizes. The public test reads the static build locally.
+
+```bash
+npm install --no-save --package-lock=false playwright
+npx playwright install chromium
+node tests/check-website.cjs
+node tests/check-website.cjs --public
+```
+
+The project walkthrough lives in `src/volt/website/about/`. Its chapter text, interactive graphics and layout are separate from the research views. Chart explanations live in `src/volt/website/core/explanations.js`. The offline and hosted versions use the same source files.
+
 ## Repository layout
 
 ```text
@@ -627,6 +640,9 @@ To build the public website from a completed study, run `python -m scripts.publi
 │   ├── orchestration/       Pipeline and run history
 │   ├── reporting/           Offline report generation
 │   ├── website/             Shared web interface
+│   │   ├── about/           Guided project walkthrough and payoff simulator
+│   │   ├── core/            Navigation, chart rendering, explanations and exports
+│   │   └── views/           Market, portfolio, pricing, risk and research screens
 │   └── api/                 Local read-only service
 ├── tests/                   Unit and release checks
 ├── pyproject.toml           Package metadata and dependencies

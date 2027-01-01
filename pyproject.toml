@@ -21,4 +21,4 @@ where = ["src"]
 include = ["volt*"]
 
 [tool.setuptools.package-data]
-volt = ["website/*.html", "website/*.js", "website/*.css"]
+volt = ["website/*.html", "website/*/*.js", "website/*/*.css"]

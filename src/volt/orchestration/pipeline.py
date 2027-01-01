@@ -185,13 +185,13 @@ def research_extensions(daily):
     risk_report()
     compare_markets()
     from volt.research.etf import run as compare_etfs
-    compare_etfs()
+    etf_markets = compare_etfs()
     from volt.research.spreads import run as compare_spreads
     compare_spreads(daily)
     from volt.execution.paper import example
     example()
     from volt.portfolio.account import run as run_portfolio
-    run_portfolio()
+    run_portfolio(etf_markets)
     from volt.research.horizon import run as compare_horizons
     compare_horizons(daily)
 

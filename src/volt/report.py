@@ -16,9 +16,15 @@ def refresh():
     render()
     path = CHECKS / "configuration.json"
     config = json.loads(path.read_text())
-    for name in config["code"]:
-        if name.startswith("src/volt/website/") or name == "src/volt/report.py":
-            config["code"][name] = checksum(ROOT / name)
+    code = config["code"]
+    for name in list(code):
+        if name.startswith("src/volt/website/"):
+            del code[name]
+    for asset in (ROOT / "src/volt/website").rglob("*"):
+        if asset.suffix in {".js", ".css", ".html"}:
+            code[str(asset.relative_to(ROOT))] = checksum(asset)
+    for name in ("src/volt/report.py", "src/volt/reporting/dashboard.py"):
+        code[name] = checksum(ROOT / name)
     path.write_text(json.dumps(config, indent=2))
     write_manifest()
 

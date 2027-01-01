@@ -143,17 +143,21 @@ class Account:
         return book
 
 
-def run():
+def run(markets=None):
     from volt.marketdata.etf import market,contracts
     OUT.mkdir(exist_ok=True)
     feeds,quotes,signals = {},{},{}
     for symbol in SYMBOLS:
-        daily,hedged = market(symbol.lower())
+        if markets is None:
+            daily, hedged = market(symbol.lower())
+            selected, prices = contracts(symbol.lower(), daily)
+        else:
+            daily, hedged, selected, prices = markets[symbol]
+            daily = daily.copy()
         daily["hedged"] = hedged
         if not hedged:
             daily["dividend"] = 0.
         feeds[symbol] = daily
-        selected,prices = contracts(symbol.lower(),daily)
         quotes.update({(symbol,*key):value for key,value in prices.items()})
         variance = daily.returns**2
         trailing = np.sqrt(variance.rolling(21,min_periods=18).mean()*252)
