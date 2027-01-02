@@ -27,6 +27,18 @@ A plain-language guide to the research question, the data I collected, the model
 
 ## 1. The big picture
 
+[![VOLT strategy performance and cash benchmark](docs/results/dashboard.png)](https://volt-research.vercel.app/#overview)
+
+```mermaid
+flowchart LR
+  A[Market history] --> B[Volatility forecasts]
+  B --> C[Compare with option prices]
+  C --> D[Simulate trades after costs]
+  D --> E[Compare with cash]
+```
+
+Follow the [SPX trade journal](https://volt-research.vercel.app/#trades) to inspect individual positions, then open [QQQ performance](https://volt-research.vercel.app/?instrument=QQQ#performance) to compare a different market. The instrument and section travel with the URL.
+
 Suppose the S&P 500 starts the week at 4,000. One trader expects it to rise to 4,100. Another expects it to fall to 3,900. They disagree on direction, yet both expect a move of about 100 points.
 
 VOLT studies the **size of price movements**. A market that jumps up and down can have high volatility even if it ends the week where it started.
@@ -335,6 +347,8 @@ The midpoint loss was $1,059.50. Crossing the spread cost another $150.50, which
 | **Trade P&L relative to cash** | **−$1,139.76** |
 
 The total uses unrounded values. The hedge softened the loss, but the call became much more expensive to buy back. The trade illustrates why a large forecast gap is insufficient on its own.
+
+![VOLT trade journal with historical SPX positions](docs/results/journal.png)
 
 [Inspect the trade journal](https://volt-research.vercel.app/#trades)
 

@@ -57,7 +57,20 @@ $("menu").innerHTML=icon("menu");
 $("symbolIcon").innerHTML=icon("market");
 $("export").innerHTML=icon("download")+"Export CSV";
 $("export").onclick=()=>{const a=document.createElement("a");if(hosted)return window.downloadReport(exportPath);a.href=fileURL(exportPath);a.download=exportPath.split("/").pop();a.click()};
-$("symbol").onchange=e=>{symbol=e.target.value;period="All";render()};
+// Keep shared research links on the selected market.
+const instrument = new URL(location.href).searchParams.get("instrument");
+if (Array.from($("symbol").options).some(option=>option.value===instrument)) {
+  symbol=instrument;
+  $("symbol").value=symbol;
+}
+$("symbol").onchange=e=>{
+  symbol=e.target.value;
+  period="All";
+  const url=new URL(location.href);
+  url.searchParams.set("instrument",symbol);
+  history.replaceState(history.state,"",url);
+  render();
+};
 $("menu").onclick=()=>{document.body.classList.toggle("open");$("menu").setAttribute("aria-expanded",document.body.classList.contains("open"))};
 document.addEventListener("click",e=>{
   const action=e.target.closest("[data-page]");
