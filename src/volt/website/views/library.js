@@ -39,3 +39,29 @@ function methods(){
       '<h2>Local reproduction</h2><p>Run <code>.venv/bin/python -B volt/run.py</code> from the project root to reproduce the research. Run <code>.venv/bin/python -B volt/report.py</code> to rebuild this page from the saved results.</p>'+
     '<p><a href="../../docs/METHODOLOGY.md">Full methodology</a> · <a href="../10_verification/configuration.json">Configuration</a> · <a href="../10_verification/manifest.csv">Checksums</a></p>')+'</div></section>';
 }
+
+function sourceCatalog(){
+  const sources = [
+    ["OptionsDX","SPX chains · 2010–2023","Contract selection and simulated fills"],
+    ["Cboe","VIX and index histories","Volatility benchmarks and risk scenarios"],
+    ["FRED","DGS1MO and SP500","Cash accrual and index checks"],
+    ["Philipp D. Dubach","SPY, QQQ and IWM · 2024–2025","Cross-market tests"]
+  ];
+  const inventory = Object.entries(db.markets).map(([market,{ledger,trades}])=>({
+    market,first:ledger[0].date,last:ledger.at(-1).date,days:ledger.length,trades:trades.length
+  }));
+  $("content").innerHTML = card("Source catalog",table(["Provider","Inputs","Research use"],sources))+
+    card("Simulation coverage",'<div class="toolbar">'+
+      dropdown("dataMarket","Market",[["","All markets"],...inventory.map(r=>[r.market,r.market])],"")+
+      '<a class="primary" id="metadata" download="volt-coverage.json">Download metadata</a></div><div id="dataRows"></div>'+
+      '<p class="note">Dates cover the simulated account ledger. A day counts one ledger entry. Trades count closed positions. The source histories include earlier observations for model fitting.</p>')+
+    card("Explore the records",'<p class="note">Open the trade journal for individual positions or Research files for downloadable reports. The catalog exports summaries only.</p><button class="primary" data-page="files">Research files</button>');
+  function update(){
+    const selected=$("dataMarket").value;
+    const rows=inventory.filter(r=>!selected||selected===r.market);
+    $("dataRows").innerHTML=table(["Market","First day","Last day","Days","Trades"],rows.map(r=>[r.market,r.first,r.last,r.days,r.trades]));
+    $("metadata").href="data:application/json;charset=utf-8,"+encodeURIComponent(JSON.stringify({sources,coverage:rows},null,2));
+  }
+  $("dataMarket").onchange=update;
+  update();
+}

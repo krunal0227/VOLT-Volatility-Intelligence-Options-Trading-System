@@ -13,6 +13,7 @@ function render(){
   const m=market(),first=m.ledger[0].date,last=m.ledger.at(-1).date;
   const captions={
     about:sections.about,
+    data:"Sources, coverage and field definitions",
     overview:symbol+" straddles · "+date(first)+" – "+date(last),
     trades:symbol+" · "+m.trades.length+" closed trades · "+date(first)+" – "+date(last),
     performance:symbol+" · "+date(first)+" – "+date(last),
@@ -26,7 +27,7 @@ function render(){
   };
   $("subtitle").textContent=captions[page];
   $("instrument").hidden=!["overview","trades","performance","volatility"].includes(page);
-  $("export").hidden=["about","methods"].includes(page)||(page==="pricing"&&!db.reference.length);
+  $("export").hidden=["about","methods","data"].includes(page)||(page==="pricing"&&!db.reference.length);
   exportPath={overview:ledgerPath(),trades:tradePath(),performance:symbol==="SPX"?"05_spx/comparison.csv":"08_etf/comparison.csv",volatility:symbol==="SPX"?"03_forecasts/daily_variance.csv":"08_etf/"+symbol+"/daily_signals.csv",risk:"06_risk/entry_risk.csv",files:"10_verification/manifest.csv"}[page];
   $("export").innerHTML=icon("download")+(page==="files"?"Export inventory":"Export CSV");
   if(hosted){
@@ -37,6 +38,6 @@ function render(){
   if(page==="pricing")exportPath="02_models/quantlib_comparison.csv";
   if(page==="monitor")exportPath="03_forecasts/iv_history.csv";
   if(!hosted&&page==="experiments")exportPath="10_verification/experiments.csv";
-  ({about,overview,trades,performance,volatility,risk,files,methods,monitor,pricing,experiments})[page]();
+  ({about,overview,data:sourceCatalog,trades,performance,volatility,risk,files,methods,monitor,pricing,experiments})[page]();
 }
 render();

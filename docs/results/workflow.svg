@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 548" font-family="Arial, sans-serif"><title>From a signal to a simulated trade</title><rect width="1000" height="548" rx="22" fill="#161719"/>
+<text x="500" y="43" fill="#f5f7fb" font-size="27" font-weight="600" text-anchor="middle">From a signal to a simulated trade</text>
+<path d="M500 128 V154 H180 V175 m-6 -6 l6 6 6 -6" stroke="#9ba6aa" stroke-width="2" stroke-linejoin="round" fill="none"/>
+<path d="M180 240 V266 H500 V287 m-6 -6 l6 6 6 -6" stroke="#9ba6aa" stroke-width="2" stroke-linejoin="round" fill="none"/>
+<path d="M500 438 V458 H180 V473 m-6 -6 l6 6 6 -6" stroke="#9ba6aa" stroke-width="2" stroke-linejoin="round" fill="none"/>
+<path d="M500 128 V154 H500 V175 m-6 -6 l6 6 6 -6" stroke="#9ba6aa" stroke-width="2" stroke-linejoin="round" fill="none"/>
+<path d="M500 240 V266 H500 V287 m-6 -6 l6 6 6 -6" stroke="#9ba6aa" stroke-width="2" stroke-linejoin="round" fill="none"/>
+<path d="M500 438 V458 H500 V473 m-6 -6 l6 6 6 -6" stroke="#9ba6aa" stroke-width="2" stroke-linejoin="round" fill="none"/>
+<path d="M500 128 V154 H820 V175 m-6 -6 l6 6 6 -6" stroke="#9ba6aa" stroke-width="2" stroke-linejoin="round" fill="none"/>
+<path d="M820 240 V266 H500 V287 m-6 -6 l6 6 6 -6" stroke="#9ba6aa" stroke-width="2" stroke-linejoin="round" fill="none"/>
+<path d="M500 438 V458 H820 V473 m-6 -6 l6 6 6 -6" stroke="#9ba6aa" stroke-width="2" stroke-linejoin="round" fill="none"/>
+<rect x="240" y="68" width="520" height="60" rx="16" fill="#063820" stroke="#30634c"/>
+<text x="500" y="106" fill="#9ae9ba" font-size="21" font-weight="600" text-anchor="middle">Information at the decision date</text>
+<rect x="30" y="180" width="300" height="60" rx="16" fill="#063820" stroke="#30634c"/>
+<text x="180" y="218" fill="#9ae9ba" font-size="21" font-weight="600" text-anchor="middle">Historical returns</text>
+<rect x="30" y="478" width="300" height="60" rx="16" fill="#063820" stroke="#30634c"/>
+<text x="180" y="516" fill="#9ae9ba" font-size="21" font-weight="600" text-anchor="middle">Next-session fills</text>
+<rect x="350" y="180" width="300" height="60" rx="16" fill="#063820" stroke="#30634c"/>
+<text x="500" y="218" fill="#9ae9ba" font-size="21" font-weight="600" text-anchor="middle">Option quotes</text>
+<rect x="350" y="478" width="300" height="60" rx="16" fill="#063820" stroke="#30634c"/>
+<text x="500" y="516" fill="#9ae9ba" font-size="21" font-weight="600" text-anchor="middle">Daily hedging</text>
+<rect x="670" y="180" width="300" height="60" rx="16" fill="#063820" stroke="#30634c"/>
+<text x="820" y="218" fill="#9ae9ba" font-size="21" font-weight="600" text-anchor="middle">Treasury rates</text>
+<rect x="670" y="478" width="300" height="60" rx="16" fill="#063820" stroke="#30634c"/>
+<text x="820" y="516" fill="#9ae9ba" font-size="21" font-weight="600" text-anchor="middle">Financing and costs</text>
+<rect x="225" y="292" width="550" height="60" rx="16" fill="#063820" stroke="#30634c"/>
+<text x="500" y="330" fill="#9ae9ba" font-size="21" font-weight="600" text-anchor="middle">Compare forecast and implied volatility</text>
+<path d="M500 352 V365 H500 V373 m-6 -6 l6 6 6 -6" stroke="#9ba6aa" stroke-width="2" stroke-linejoin="round" fill="none"/>
+<rect x="225" y="378" width="550" height="60" rx="16" fill="#063820" stroke="#30634c"/>
+<text x="500" y="416" fill="#9ae9ba" font-size="21" font-weight="600" text-anchor="middle">Apply entry rules and risk limits</text>
+</svg>

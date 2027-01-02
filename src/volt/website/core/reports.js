@@ -31,5 +31,5 @@ window.downloadReport = function(path){
 };
 document.addEventListener("click",e=>{
   const a=e.target.closest("a[download]");
-  if(a){e.preventDefault();window.downloadReport(a.getAttribute("href").slice(2))}
+  if(a && a.protocol!=="data:"){e.preventDefault();window.downloadReport(a.getAttribute("href").slice(2))}
 });

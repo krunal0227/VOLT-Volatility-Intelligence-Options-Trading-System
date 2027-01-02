@@ -4,6 +4,8 @@ A plain-language guide to the research question, the data I collected, the model
 
 [Explore the interactive dashboard](https://volt-research.vercel.app/) · [Read the results](docs/RESULTS.md) · [Review the methodology](docs/METHODOLOGY.md) · [Run the code](#run-it)
 
+**Did the strategy beat cash after costs?** [Trace a signal to a fill](#study-design) · [Reconcile both accounts](#evidence-checks)
+
 **The question.** Can a forecast of how much the S&P 500 will move help identify options worth buying or selling after trading costs?
 
 **The result.** The selected strategy made 60 simulated SPX trades from 2021 to 2023. A $1 million account grew to **$1,045,291**. The same starting balance earning the simulated Treasury cash rate grew to **$1,070,574**. The strategy finished **$25,283 behind cash** and failed the project's requirements for advancing to paper trading.
@@ -56,6 +58,10 @@ At expiry, a straddle with a strike of 4,000 pays 100 index points if the index 
 VOLT closes the position before expiry. During those five trading sessions, the price can change because the index moves, time passes or traders change their expectations. That is why the study needs an options pricing model, a volatility forecast and an account that records every cash flow.
 
 ## 2. What I had and how I obtained it
+
+**[Explore the data catalog](https://volt-research.vercel.app/#data)** — Select SPX or an ETF to see ledger dates, account days and closed trades. Download the filtered metadata to keep a record of the comparison window.
+
+[![Data sources and coverage filters](docs/results/data.png)](https://volt-research.vercel.app/#data)
 
 I started with a research question and a requirement to spend **$0 on data**. I collected public histories and free historical option files, then built a common calendar and checked the coverage of each source.
 
@@ -265,6 +271,14 @@ The [pricing benchmarks](src/volt/pricing/benchmarks.py) also compare analytical
 
 ## 9. Turning a forecast into a trade
 
+<a id="study-design"></a>
+
+### Trace a signal to a fill
+
+![From a signal to a simulated trade](docs/results/workflow.svg)
+
+The signal uses information available at the decision date. The simulated fill happens in the next session. That gap lets a reader separate the price used to identify an opportunity from the price available to trade it.
+
 The trading signal is the difference between two **volatilities** expressed in the same units.
 
 ```text
@@ -353,6 +367,14 @@ The total uses unrounded values. The hedge softened the loss, but the call becam
 [Inspect the trade journal](https://volt-research.vercel.app/#trades)
 
 ## 10. Results
+
+<a id="evidence-checks"></a>
+
+### Reconcile both accounts
+
+![SPX performance review](docs/results/checks.svg)
+
+Follow a position from the journal to the daily ledger. The journal counts completed trades. The ledger also includes days when cash earns interest. Compare both accounts on the same final date to measure the cost of choosing the strategy.
 
 ### The SPX evaluation
 

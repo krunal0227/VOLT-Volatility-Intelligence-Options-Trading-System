@@ -5,6 +5,7 @@ const projectName = document.title;
 const fileURL = path => (hosted ? "./" : "../") + path;
 const $ = id => document.getElementById(id);
 const glyphs = {
+  data:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/>',
   overview:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
   performance:'<path d="M3 20h18M5 16v-5m6 5V4m6 12V8"/>',
   trades:'<path d="M3 7h17l-4-4m5 14H4l4 4"/>',
@@ -24,7 +25,7 @@ const icon = name => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
 glyphs.monitor=glyphs.market;
 glyphs.pricing='<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h1m3 0h1m3 0h1M8 15h1m3 0h1m3 0h1M8 19h1m3 0h1m3 0h1"/>';
 glyphs.experiments='<path d="M9 3h6m-5 0v6L4 19q0 2 2 2h12q2 0 2-2L14 9V3M8 14h8"/>';
-const sections = {about:"About the project",overview:"Portfolio overview",performance:"Performance",trades:"Trade journal",risk:"Risk analysis",monitor:"Market monitor",volatility:"Volatility lab",pricing:"Pricing lab",experiments:"Experiments",files:"Research files",methods:"Methodology"};
+const sections = {about:"About the project",overview:"Portfolio overview",data:"Data",performance:"Performance",trades:"Trade journal",risk:"Risk analysis",monitor:"Market monitor",volatility:"Volatility lab",pricing:"Pricing lab",experiments:"Experiments",files:"Research files",methods:"Methodology"};
 glyphs.about='<path d="M3 18V6l9-4 9 4v12l-9 4zM3 6l9 4 9-4M12 10v12"/>';
 const colors = ["#244bc2","#ba651b","#148873","#cb556d"];
 const num = (n,d=2) => n==null || !Number.isFinite(n) ? "—" : n.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});

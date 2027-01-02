@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 548" font-family="Arial, sans-serif"><title>SPX performance review</title><rect width="1000" height="548" rx="22" fill="#161719"/>
+<rect x="24" y="20" width="952" height="76" rx="16" fill="#292438" stroke="#423954"/>
+<text x="500" y="67" fill="#f5f7fb" font-size="27" font-weight="600" text-anchor="middle">SPX performance review</text>
+<path d="M500 96 V115 H500 V129 m-6 -6 l6 6 6 -6" stroke="#9ba6aa" stroke-width="2" stroke-linejoin="round" fill="none"/>
+<rect x="24" y="134" width="468" height="94" rx="16" fill="#1a1b1e" stroke="#44464b"/>
+<text x="44" y="171" fill="#f5f7fb" font-size="23" font-weight="600" text-anchor="start">Forecast quality</text>
+<text x="44" y="204" fill="#bec1cc" font-size="19" font-weight="400" text-anchor="start">Score estimates against later volatility</text>
+<rect x="508" y="134" width="468" height="94" rx="16" fill="#1a1b1e" stroke="#44464b"/>
+<text x="528" y="171" fill="#f5f7fb" font-size="23" font-weight="600" text-anchor="start">Trade selection</text>
+<text x="528" y="204" fill="#bec1cc" font-size="19" font-weight="400" text-anchor="start">Identify eligible contracts and positions</text>
+<rect x="24" y="240" width="468" height="94" rx="16" fill="#1a1b1e" stroke="#44464b"/>
+<text x="44" y="277" fill="#f5f7fb" font-size="23" font-weight="600" text-anchor="start">Account ledger</text>
+<text x="44" y="310" fill="#bec1cc" font-size="19" font-weight="400" text-anchor="start">Accrue interest and deduct trading costs</text>
+<rect x="508" y="240" width="468" height="94" rx="16" fill="#1a1b1e" stroke="#44464b"/>
+<text x="528" y="277" fill="#f5f7fb" font-size="23" font-weight="600" text-anchor="start">Cash benchmark</text>
+<text x="528" y="310" fill="#bec1cc" font-size="19" font-weight="400" text-anchor="start">Accrue the same initial balance at cash rates</text>
+<path d="M500 334 V356 H500 V373 m-6 -6 l6 6 6 -6" stroke="#9ba6aa" stroke-width="2" stroke-linejoin="round" fill="none"/>
+<rect x="24" y="378" width="952" height="60" rx="16" fill="#101114" stroke="#32343a"/>
+<text x="500" y="416" fill="#f5f7fb" font-size="22" font-weight="600" text-anchor="middle">Compare ending balances over the same dates</text>
+<path d="M500 438 V454 H500 V465 m-6 -6 l6 6 6 -6" stroke="#9ba6aa" stroke-width="2" stroke-linejoin="round" fill="none"/>
+<rect x="24" y="470" width="952" height="60" rx="16" fill="#20222a" stroke="#504a61"/>
+<text x="500" y="508" fill="#d7c9ff" font-size="22" font-weight="600" text-anchor="middle">The strategy finished $25,283 behind cash</text>
+</svg>
